@@ -83,9 +83,13 @@ create trigger on_auth_user_created
 -- ----------------------------------------------------------------------------
 -- 4. Keep updated_at fresh on every update
 -- ----------------------------------------------------------------------------
+-- `set search_path = ''` pins the function's schema resolution so a caller
+-- can't redirect it to a malicious object. now() lives in pg_catalog (always
+-- available) so nothing here needs qualifying.
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -97,3 +101,13 @@ drop trigger if exists profiles_set_updated_at on public.profiles;
 create trigger profiles_set_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
+
+-- ----------------------------------------------------------------------------
+-- 5. Lock down the trigger helper functions
+-- ----------------------------------------------------------------------------
+-- Both functions above are only meant to run as triggers, never to be called
+-- directly through the REST API. Revoke EXECUTE so anon/authenticated users
+-- can't invoke them as RPCs. (Triggers still fire — trigger execution does not
+-- check the EXECUTE privilege.)
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.set_updated_at() from public, anon, authenticated;
