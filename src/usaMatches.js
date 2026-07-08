@@ -10,7 +10,8 @@
 // (10pm ET = 7pm PT); the first two are approximate evening kickoffs — tweak
 // if you find the exact times.
 //
-// Source: ESPN / FIFA 2026 World Cup fixtures & results (verified June 2026).
+// Source: ESPN / FIFA / U.S. Soccer 2026 World Cup results — group stage plus
+// the knockout run (verified July 2026). USA went out in the Round of 16.
 export const USA_MATCHES = [
   {
     id: 'usa-paraguay',
@@ -49,6 +50,32 @@ export const USA_MATCHES = [
     venue: 'SoFi Stadium, Inglewood',
     lat: 33.9535,
     lon: -118.3392,
+    kickoffHour: 19,
+  },
+  {
+    id: 'usa-bosnia',
+    date: '2026-07-01',
+    opponent: 'Bosnia and Herzegovina',
+    round: 'Round of 32',
+    outcome: 'W',
+    score: '2–0',
+    city: 'Santa Clara',
+    venue: 'Levi’s Stadium',
+    lat: 37.403,
+    lon: -121.9697,
+    kickoffHour: 20,
+  },
+  {
+    id: 'usa-belgium',
+    date: '2026-07-06',
+    opponent: 'Belgium',
+    round: 'Round of 16',
+    outcome: 'L',
+    score: '1–4',
+    city: 'Seattle',
+    venue: 'Lumen Field',
+    lat: 47.5952,
+    lon: -122.3316,
     kickoffHour: 19,
   },
 ]
